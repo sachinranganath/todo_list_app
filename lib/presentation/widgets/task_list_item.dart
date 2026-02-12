@@ -182,6 +182,23 @@ class TaskListItem extends StatelessWidget {
                                     ),
                                   ),
                                 ),
+                              if (task.subTasks.isNotEmpty) ...[
+                                const SizedBox(width: 12),
+                                Icon(
+                                  Icons.checklist,
+                                  size: 14,
+                                  color: Colors.grey[400],
+                                ),
+                                const SizedBox(width: 4),
+                                Text(
+                                  '${task.subTasks.where((s) => s.isCompleted).length}/${task.subTasks.length}',
+                                  style: TextStyle(
+                                    fontSize: 11,
+                                    color: Colors.grey[500],
+                                    fontWeight: FontWeight.w500,
+                                  ),
+                                ),
+                              ],
                               if (task.dueDate != null &&
                                   !task.isCompleted) ...[
                                 const SizedBox(width: 12),

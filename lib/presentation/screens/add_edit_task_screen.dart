@@ -19,8 +19,10 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
   final _formKey = GlobalKey<FormState>();
   late TextEditingController _titleController;
   late TextEditingController _descriptionController;
+  final TextEditingController _subTaskTitleController = TextEditingController();
   DateTime? _dueDate;
   TaskPriority _priority = TaskPriority.low;
+  List<SubTask> _subTasks = [];
 
   @override
   void initState() {
@@ -31,12 +33,14 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
     );
     _dueDate = widget.task?.dueDate;
     _priority = widget.task?.priority ?? TaskPriority.low;
+    _subTasks = widget.task?.subTasks.map((s) => s.copyWith()).toList() ?? [];
   }
 
   @override
   void dispose() {
     _titleController.dispose();
     _descriptionController.dispose();
+    _subTaskTitleController.dispose();
     super.dispose();
   }
 
@@ -49,6 +53,7 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
         dueDate: _dueDate,
         priority: _priority,
         isCompleted: widget.task?.isCompleted ?? false,
+        subTasks: _subTasks,
       );
 
       if (widget.task == null) {
@@ -59,6 +64,31 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
 
       Navigator.pop(context);
     }
+  }
+
+  void _addSubTask() {
+    if (_subTaskTitleController.text.isNotEmpty) {
+      setState(() {
+        _subTasks.add(
+          SubTask(id: const Uuid().v4(), title: _subTaskTitleController.text),
+        );
+        _subTaskTitleController.clear();
+      });
+    }
+  }
+
+  void _toggleSubTask(int index) {
+    setState(() {
+      _subTasks[index] = _subTasks[index].copyWith(
+        isCompleted: !_subTasks[index].isCompleted,
+      );
+    });
+  }
+
+  void _removeSubTask(int index) {
+    setState(() {
+      _subTasks.removeAt(index);
+    });
   }
 
   Future<void> _pickDate() async {
@@ -135,6 +165,108 @@ class _AddEditTaskScreenState extends State<AddEditTaskScreen> {
                       validator: (value) => value == null || value.isEmpty
                           ? 'Please enter a title'
                           : null,
+                    ),
+                    const SizedBox(height: 16),
+                    // Subtasks section
+                    Column(
+                      crossAxisAlignment: CrossAxisAlignment.start,
+                      children: [
+                        Text(
+                          'Subtasks',
+                          style: Theme.of(context).textTheme.titleSmall
+                              ?.copyWith(
+                                color: const Color(0xFF6B7280),
+                                fontWeight: FontWeight.w600,
+                              ),
+                        ),
+                        const SizedBox(height: 8),
+                        ...List.generate(_subTasks.length, (index) {
+                          final subTask = _subTasks[index];
+                          return Padding(
+                            padding: const EdgeInsets.only(bottom: 8),
+                            child: Row(
+                              children: [
+                                InkWell(
+                                  onTap: () => _toggleSubTask(index),
+                                  borderRadius: BorderRadius.circular(4),
+                                  child: Container(
+                                    width: 20,
+                                    height: 20,
+                                    decoration: BoxDecoration(
+                                      border: Border.all(
+                                        color: subTask.isCompleted
+                                            ? Colors.transparent
+                                            : const Color(0xFFD1D5DB),
+                                        width: 1.5,
+                                      ),
+                                      color: subTask.isCompleted
+                                          ? AppTheme.successColor
+                                          : Colors.transparent,
+                                      borderRadius: BorderRadius.circular(4),
+                                    ),
+                                    child: subTask.isCompleted
+                                        ? const Icon(
+                                            Icons.check,
+                                            size: 14,
+                                            color: Colors.white,
+                                          )
+                                        : null,
+                                  ),
+                                ),
+                                const SizedBox(width: 12),
+                                Expanded(
+                                  child: Text(
+                                    subTask.title,
+                                    style: TextStyle(
+                                      decoration: subTask.isCompleted
+                                          ? TextDecoration.lineThrough
+                                          : null,
+                                      color: subTask.isCompleted
+                                          ? const Color(0xFF9CA3AF)
+                                          : const Color(0xFF1F2937),
+                                    ),
+                                  ),
+                                ),
+                                IconButton(
+                                  icon: const Icon(
+                                    Icons.remove_circle_outline,
+                                    size: 20,
+                                    color: Color(0xFF9CA3AF),
+                                  ),
+                                  onPressed: () => _removeSubTask(index),
+                                ),
+                              ],
+                            ),
+                          );
+                        }),
+                        Row(
+                          children: [
+                            const SizedBox(width: 32),
+                            Expanded(
+                              child: TextFormField(
+                                controller: _subTaskTitleController,
+                                decoration: const InputDecoration(
+                                  hintText: 'Add a subtask...',
+                                  hintStyle: TextStyle(
+                                    fontSize: 14,
+                                    color: Color(0xFF9CA3AF),
+                                  ),
+                                  border: InputBorder.none,
+                                ),
+                                style: const TextStyle(fontSize: 14),
+                                onFieldSubmitted: (_) => _addSubTask(),
+                              ),
+                            ),
+                            IconButton(
+                              icon: const Icon(
+                                Icons.add_circle_outline,
+                                color: AppTheme.primaryColor,
+                              ),
+                              onPressed: _addSubTask,
+                            ),
+                          ],
+                        ),
+                      ],
                     ),
                     const SizedBox(height: 24),
                     TextFormField(

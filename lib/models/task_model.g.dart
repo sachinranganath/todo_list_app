@@ -1,4 +1,50 @@
+// GENERATED CODE - DO NOT MODIFY BY HAND
+
 part of 'task_model.dart';
+
+// **************************************************************************
+// TypeAdapterGenerator
+// **************************************************************************
+
+class SubTaskAdapter extends TypeAdapter<SubTask> {
+  @override
+  final int typeId = 2;
+
+  @override
+  SubTask read(BinaryReader reader) {
+    final numOfFields = reader.readByte();
+    final fields = <int, dynamic>{
+      for (int i = 0; i < numOfFields; i++) reader.readByte(): reader.read(),
+    };
+    return SubTask(
+      id: fields[0] as String,
+      title: fields[1] as String,
+      isCompleted: fields[2] == null ? false : fields[2] as bool,
+    );
+  }
+
+  @override
+  void write(BinaryWriter writer, SubTask obj) {
+    writer
+      ..writeByte(3)
+      ..writeByte(0)
+      ..write(obj.id)
+      ..writeByte(1)
+      ..write(obj.title)
+      ..writeByte(2)
+      ..write(obj.isCompleted);
+  }
+
+  @override
+  int get hashCode => typeId.hashCode;
+
+  @override
+  bool operator ==(Object other) =>
+      identical(this, other) ||
+      other is SubTaskAdapter &&
+          runtimeType == other.runtimeType &&
+          typeId == other.typeId;
+}
 
 class TaskAdapter extends TypeAdapter<Task> {
   @override
@@ -16,16 +62,16 @@ class TaskAdapter extends TypeAdapter<Task> {
       description: fields[2] == null ? '' : fields[2] as String,
       isCompleted: fields[3] == null ? false : fields[3] as bool,
       dueDate: fields[4] as DateTime?,
-      priority: fields[5] == null
-          ? TaskPriority.low
-          : fields[5] as TaskPriority,
+      priority:
+          fields[5] == null ? TaskPriority.low : fields[5] as TaskPriority,
+      subTasks: fields[6] == null ? [] : (fields[6] as List).cast<SubTask>(),
     );
   }
 
   @override
   void write(BinaryWriter writer, Task obj) {
     writer
-      ..writeByte(6)
+      ..writeByte(7)
       ..writeByte(0)
       ..write(obj.id)
       ..writeByte(1)
@@ -37,7 +83,9 @@ class TaskAdapter extends TypeAdapter<Task> {
       ..writeByte(4)
       ..write(obj.dueDate)
       ..writeByte(5)
-      ..write(obj.priority);
+      ..write(obj.priority)
+      ..writeByte(6)
+      ..write(obj.subTasks);
   }
 
   @override

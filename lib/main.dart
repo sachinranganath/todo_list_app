@@ -12,6 +12,7 @@ void main() async {
   await Hive.initFlutter();
 
   Hive.registerAdapter(TaskPriorityAdapter());
+  Hive.registerAdapter(SubTaskAdapter());
   Hive.registerAdapter(TaskAdapter());
 
   final box = await Hive.openBox<Task>('tasks');
