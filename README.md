@@ -8,9 +8,9 @@ A premium, offline-first task management application built with Flutter. This ap
 - **Task Management**: Create, edit, delete, and toggle task completion.
 - **Categorization & Filtering**: Filter tasks by priority (High, Medium, Low) and view Pending vs. Completed tasks.
 - **Modern UI/UX**:
-    - **Custom Design System**: Vibrant color palettes and premium typography using Google Fonts (Poppins).
-    - **Animations**: Smooth transitions and micro-animations using `flutter_animate`.
-    - **Responsive Layout**: Optimized for various screen sizes with clean padding and grid layouts.
+  - **Custom Design System**: Vibrant color palettes and premium typography using Google Fonts (Poppins).
+  - **Animations**: Smooth transitions and micro-animations using `flutter_animate`.
+  - **Responsive Layout**: Optimized for various screen sizes with clean padding and grid layouts.
 - **State Management**: Robust implementation using BLoC/Cubit pattern.
 
 ## 🛠 Tech Stack
@@ -32,18 +32,21 @@ A premium, offline-first task management application built with Flutter. This ap
 ### Installation & Setup
 
 1. **Clone the repository**:
+
    ```bash
-   git clone <your-repo-link>
+   git clone https://github.com/sachinranganath/todo_list_app
    cd todo_list_app
    ```
 
 2. **Install dependencies**:
+
    ```bash
    flutter pub get
    ```
 
 3. **Generate Hive Adapters**:
    The app uses `hive_generator` to create data models. Run the following command:
+
    ```bash
    flutter pub run build_runner build --delete-conflicting-outputs
    ```
@@ -53,7 +56,14 @@ A premium, offline-first task management application built with Flutter. This ap
    flutter run
    ```
 
-## 📂 Project Structure
+## � Screenshots
+
+|                                            |                                               |                                              |
+| ------------------------------------------ | --------------------------------------------- | -------------------------------------------- |
+| ![Home Screen](./screenshots/image_1.png)  | ![Task Creation](./screenshots/image_2.png)   | ![Task Filtering](./screenshots/image_3.png) |
+| ![Task Details](./screenshots/image_4.png) | ![Completed Tasks](./screenshots/image_5.png) |                                              |
+
+## �📂 Project Structure
 
 - `lib/core/`: Application theme and constants.
 - `lib/data/`: Hive database initialization and repository patterns.
@@ -62,4 +72,5 @@ A premium, offline-first task management application built with Flutter. This ap
 - `lib/presentation/`: Screens and reusable UI widgets.
 
 ---
-Designed with ❤️ as part of a technical assignment.
+
+**Connect with me**: [LinkedIn](https://www.linkedin.com/in/sachinranganath)
